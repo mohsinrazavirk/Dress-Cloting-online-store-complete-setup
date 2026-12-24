@@ -1,0 +1,41 @@
+ONLINE STORE HOSTING STATUS - updated 24 December 2026
+=======================================================
+
+LIVE STOREFRONT (Cloudflare Pages): https://online-store-mohsin-2026.pages.dev
+Current deployment: https://dc81b7f5.online-store-mohsin-2026.pages.dev
+Pages project: online-store-mohsin-2026 (serves frontend/). Verified 24 Dec 2026:
+all five pages (/, /women, /men, /admin, /account) return 200 OK; checked files
+byte-match the local project on both the alias and the deployment.
+
+LIVE API (Cloudflare Worker): https://online-store-api.loveyourshopping.workers.dev
+Worker name: online-store-api - unchanged in the 24 Dec round
+(version e215614d-4901-412b-b8d8-cab5f6b81c95). /api/health: ok:true,
+storeOpen:true, checkout:"available", database:"D1 SQL", COD available, cards off,
+aiTextEngine:"workers-ai", tryOnEngine:"workers-ai", aiImageAvailable:true.
+
+D1 DATABASE: online-store-db (id 005a900a-066b-4c56-9881-2e348c2ddec1), bound as DB.
+8 tables: users, products, orders, order_items, cart_items, store_settings,
+ai_events, schema_migrations.
+
+CATALOGUE: 100 live products - 50 men / 40 women (incl. 13 abayas, IDs 103-112) /
+10 unisex. Database has 112 rows (12 archived duplicates). Prices Rs. 1,790-18,990.
+Images: 42 bundled catalog WebPs + 5 bundled editorial WebPs (no runtime hotlinks).
+
+AI: Cloudflare Workers AI binding - Llama 3.3 70B for text, FLUX.2 klein 4B for photo
+try-on. Free daily quota resets at 00:00 UTC (05:00 PKT). When quota/network is
+unavailable: assistant falls back to the built-in smart catalogue engine, try-on
+shows a clearly labelled on-device Style Board, admin AI uses rules/smart fallback.
+Optional Gemini / FASHN keys are not configured.
+
+ADMIN: owner-only (role admin + OWNER_EMAILS allowlist); login-first /admin page;
+live password shared in chat only and never stored in this ZIP or docs. Customer
+account page /account shows only the customer's own orders + tracking.
+
+CHECKOUT: live, COD only (cards OFF). Flat shipping Rs. 250; free delivery over
+Rs. 7,000. Guest or logged-in checkout; tracking IDs TRK-<order suffix>.
+
+LATEST ROUND (24 Dec 2026): side-English cleanup (clean hero cards + section side
+paragraphs removed), new Our Story photo S-1 (story.webp 88,620 bytes, Pexels
+34933692), compact AI tool cards (upgrade.css). Automated tests: 7/7 PASS.
+Pending: hero/collections replacement photo codes (H-W*, H-M*, C-W*, C-M*),
+AI Try-On face cut-out & mix feature, owner-permissions admin page.

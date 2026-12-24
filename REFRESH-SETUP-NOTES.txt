@@ -1,0 +1,24 @@
+DRESSME-INSPIRED ONLINE STORE REFRESH
+====================================
+
+The storefront now starts with an AI outfit prompt, quick occasion suggestions,
+and the existing catalogue-backed AI stylist. This is an original design using
+Online Store branding; it does not copy DressMe's name, logo, text or assets.
+
+WHAT WAS PRESERVED
+- Updated 86-product catalogue (42 men, 42 women, 2 unisex) and 32 local product images
+- Men/Women collections, search, filters, product details, cart and wishlist
+- Existing Gemini-ready Worker API and D1 database setup
+- Owner-only admin dashboard at /admin.html
+- Existing checkout safety: orders remain disabled until the store is configured
+
+LOCAL TEST RESULTS
+- npm test: PASS (Worker/D1 simulated integration and UI/catalogue checks)
+- npm run check: PASS (JavaScript syntax checks)
+
+IMPORTANT
+These checks are local automated tests. They do not prove that your Cloudflare
+account has been deployed or that Gemini is live. Set your Gemini API key as a
+Cloudflare Worker secret using the provided ENABLE-GEMINI-AI.ps1 instructions.
+Do not put the key in frontend/config.js or share it in chat. Deploy the updated
+frontend and Worker to your own Cloudflare account after signing in with Wrangler.
